@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060">
+<defs>
+ <style>
+ .bg{fill:#f5f7fa}.title{font:700 36px Arial;fill:#142b3b}.subtitle{font:18px Arial;fill:#526576}
+ .lane{fill:#eaf0f5;stroke:#d0dbe5;stroke-width:2}.card{fill:#fff;stroke:#c7d4df;stroke-width:2;rx:16}.device{fill:#e8f4f3;stroke:#31877e;stroke-width:2}.server{fill:#eaf0fb;stroke:#5978b7;stroke-width:2}.data{fill:#f0edf9;stroke:#8570b8;stroke-width:2}.ops{fill:#fff4e5;stroke:#c28a35;stroke-width:2}
+ .h{font:700 23px Arial;fill:#183246}.b{font:16px Arial;fill:#31495b}.small{font:14px Arial;fill:#536879}.lanehead{font:700 18px Arial;fill:#203d52}.arrow{stroke:#315b70;stroke-width:3;fill:none;marker-end:url(#arr)}.dashed{stroke-dasharray:8 7}.tag{font:700 13px Arial;fill:#fff}.tagbg{fill:#235d6e;rx:8}
+ </style>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315b70"/></marker>
+</defs>
+<rect class="bg" x="0" y="0" width="1600" height="1060"/>
+<text class="title" x="54" y="60">MotionNode — Proposed System / Software Architecture</text>
+<text class="subtitle" x="55" y="92">MVP architecture | ESP32-C3 prototype + Docker simulator | HTTPS batch telemetry</text>
+
+<!-- lanes -->
+<rect class="lane" x="40" y="125" width="400" height="790" rx="22"/>
+<rect class="lane" x="465" y="125" width="440" height="790" rx="22"/>
+<rect class="lane" x="930" y="125" width="300" height="790" rx="22"/>
+<rect class="lane" x="1255" y="125" width="305" height="790" rx="22"/>
+<text class="lanehead" x="65" y="165">1. DEVICE LAYER</text>
+<text class="lanehead" x="490" y="165">2. NETWORK &amp; APPLICATION</text>
+<text class="lanehead" x="955" y="165">3. DATA LAYER</text>
+<text class="lanehead" x="1280" y="165">4. USER LAYER</text>
+
+<!-- Device cards -->
+<rect class="card device" x="65" y="190" width="350" height="250"/>
+<text class="h" x="90" y="230">MotionNode hardware</text>
+<text class="b" x="90" y="267">• ESP32-C3 controller</text>
+<text class="b" x="90" y="300">• BNO085 motion / orientation</text>
+<text class="b" x="90" y="333">• GNSS, barometer, temperature</text>
+<text class="b" x="90" y="366">• Local storage buffer (TBD media)</text>
+<text class="b" x="90" y="399">• Power + record controls / status LED</text>
+
+<rect class="card device" x="65" y="470" width="350" height="185"/>
+<text class="h" x="90" y="510">ESP32 firmware</text>
+<text class="b" x="90" y="547">• Sensor sampling + timestamps</text>
+<text class="b" x="90" y="580">• Recording / upload state machine</text>
+<text class="b" x="90" y="613">• Queue, retry, acknowledgement</text>
+
+<rect class="card device" x="65" y="690" width="350" height="165"/>
+<text class="h" x="90" y="730">Wi-Fi provisioning</text>
+<text class="b" x="90" y="767">SoftAP + local setup page</text>
+<text class="b" x="90" y="800">SSID scan, credentials to encrypted NVS</text>
+<text class="small" x="90" y="830">Captive auto-open is best-effort; manual URL fallback</text>
+
+<!-- Network/app -->
+<rect class="card server" x="495" y="190" width="380" height="130"/>
+<text class="h" x="520" y="230">Transport</text>
+<text class="b" x="520" y="267">HTTPS + JSON batches + device token</text>
+<text class="small" x="520" y="294">Idempotent batch IDs; ACK / retry</text>
+
+<rect class="card server" x="495" y="355" width="380" height="170"/>
+<text class="h" x="520" y="395">Reverse proxy / TLS</text>
+<text class="b" x="520" y="432">Nginx / HTTPS termination</text>
+<text class="b" x="520" y="465">Route web + API traffic</text>
+<text class="small" x="520" y="495">VPS deployment via Docker Compose</text>
+
+<rect class="card server" x="495" y="565" width="380" height="205"/>
+<text class="h" x="520" y="605">Django REST API</text>
+<text class="b" x="520" y="642">User auth, roles, device registry</text>
+<text class="b" x="520" y="675">Recording sessions + telemetry ingest</text>
+<text class="b" x="520" y="708">Permissions, validation, batch parsing</text>
+<text class="small" x="520" y="742">Optional Channels / Redis for live browser updates</text>
+
+<rect class="card ops" x="495" y="805" width="380" height="80"/>
+<text class="h" x="520" y="840">Docker device simulator</text>
+<text class="small" x="520" y="866">Same telemetry contract; dev/test only</text>
+
+<!-- Data -->
+<rect class="card data" x="960" y="190" width="240" height="175"/>
+<text class="h" x="985" y="230">PostgreSQL</text>
+<text class="b" x="985" y="268">Users / roles</text>
+<text class="b" x="985" y="299">Devices / capabilities</text>
+<text class="b" x="985" y="330">Sessions / status</text>
+
+<rect class="card data" x="960" y="405" width="240" height="220"/>
+<text class="h" x="985" y="445">Telemetry storage</text>
+<text class="b" x="985" y="483">Raw batch JSONB</text>
+<text class="b" x="985" y="514">Typed IMU samples</text>
+<text class="b" x="985" y="545">GNSS fixes</text>
+<text class="b" x="985" y="576">Environmental samples</text>
+<text class="small" x="985" y="605">Partition only when volume requires</text>
+
+<rect class="card data" x="960" y="665" width="240" height="190"/>
+<text class="h" x="985" y="705">Redis (optional)</text>
+<text class="b" x="985" y="743">Channels / live events</text>
+<text class="b" x="985" y="774">Transient cache / pub-sub</text>
+<text class="small" x="985" y="819">Not a source of truth</text>
+
+<!-- User -->
+<rect class="card" x="1285" y="190" width="245" height="145"/>
+<text class="h" x="1310" y="230">Next.js web app</text>
+<text class="b" x="1310" y="267">TypeScript + Tailwind</text>
+<text class="b" x="1310" y="298">shadcn/ui</text>
+
+<rect class="card" x="1285" y="375" width="245" height="210"/>
+<text class="h" x="1310" y="415">User dashboard</text>
+<text class="b" x="1310" y="453">My devices / status</text>
+<text class="b" x="1310" y="484">Live measurements</text>
+<text class="b" x="1310" y="515">Recording sessions</text>
+<text class="b" x="1310" y="546">Charts / analysis / export</text>
+
+<rect class="card ops" x="1285" y="625" width="245" height="230"/>
+<text class="h" x="1310" y="665">Access control</text>
+<text class="b" x="1310" y="703">Owner: own devices</text>
+<text class="b" x="1310" y="734">Staff: explicitly granted</text>
+<text class="b" x="1310" y="765">Superadmin: all devices</text>
+<text class="small" x="1310" y="820">Web auth separate from device auth</text>
+
+<!-- arrows -->
+<path class="arrow" d="M415 270 L490 255"/>
+<text class="small" x="425" y="240">Telemetry</text>
+<path class="arrow" d="M415 565 L480 270"/>
+
+<path class="arrow" d="M685 320 L685 350"/>
+<path class="arrow" d="M685 525 L685 560"/>
+<path class="arrow" d="M875 650 L950 285"/>
+<path class="arrow" d="M875 690 L950 510"/>
+<path class="arrow" d="M1080 365 L1080 400"/>
+
+<path class="arrow" d="M875 630 L1275 450"/>
+<path class="arrow dashed" d="M875 735 L950 760"/>
+
+<path class="arrow dashed" d="M685 805 L685 780"/>
+
+<text class="small" x="900" y="245">persist</text>
+<text class="small" x="1210" y="420">REST / WS</text>
+
+<rect class="tagbg" x="55" y="955" width="150" height="32"/><text class="tag" x="72" y="977">Prototype scope</text>
+<text class="small" x="225" y="977">Simulator and real device use the same versioned telemetry contract. Do not expose PostgreSQL publicly.</text>
+<text class="small" x="55" y="1020">Note: local storage medium, exact sensor rates, and production security configuration remain subject to hardware validation.</text>
+</svg>

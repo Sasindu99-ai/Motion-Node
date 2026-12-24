@@ -1,0 +1,56 @@
+# MotionNode orchestration workspace
+#
+# backend/ (Motion-Node-API) and frontend/ (Motion-Node-Web) are independent
+# git repositories and carry their own .gitignore files.
+/backend/
+/frontend/
+
+# Secrets & local credentials — NEVER commit (public repositories)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*credentials*
+*secret*
+!**/docs/**
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend tools
+node_modules/
+.next/
+out/
+
+# Firmware / ESP-IDF build artifacts
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs, caches, test outputs
+*.log
+*.tmp
+.cache/
+htmlcov/
+.coverage
+coverage/
+playwright-report/
+test-results/
