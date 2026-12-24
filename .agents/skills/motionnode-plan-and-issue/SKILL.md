@@ -12,7 +12,7 @@ Use this skill when starting a new feature, sprint slice, or architectural step.
 1. Identify which repo(s) are affected: `Motion-Node`, `Motion-Node-API`, and/or `Motion-Node-Web`.
 2. Give the user clear instructions to set up in GitHub / GitHub Project:
    - Target repo(s)
-   - Parent issue & child sub-issue titles and brief scopes
+   - Issue titles and brief scopes (use parent/sub-issues **only within the same repo**; for multi-repo slices, create a standalone issue in each affected repo and cross-link them in the descriptions/GitHub Project)
    - Exact `feature/<feature-branch>` name(s) to create from `dev`
    - Opening draft/linked PR(s) to `dev` (moves issue to `In Progress`)
 3. Wait for the user to complete those steps manually and confirm.

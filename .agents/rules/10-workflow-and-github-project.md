@@ -18,7 +18,7 @@ description: 3-repo GitHub Project workflow, issue/branch naming, commit message
 - **Sprint cadence:** 1-week sprints on the GitHub Project board (`Backlog` -> `Ready` -> `In Progress` -> `In Review` -> `Done`).
 - **Default branch:** `dev` on all three repositories.
 - **Standard step-by-step sequence for each new task/slice:**
-  1. **Issue & Branch Setup (before planning):** Tell the user which repo(s) to use, what parent/sub-issues to create on the GitHub Project, exact `feature/<feature-branch>` name(s) to create from `dev`, and PR(s) to open to `dev` (so the board moves to `In Progress`). Wait for the user to complete this and confirm.
+  1. **Issue & Branch Setup (before planning):** Tell the user which repo(s) to use, what issues to create on the GitHub Project (use parent/sub-issues **only within the same repo**; cross-link issues across different repos by reference), exact `feature/<feature-branch>` name(s) to create from `dev`, and PR(s) to open to `dev` (so the board moves to `In Progress`). Wait for the user to complete this and confirm.
   2. **Planning:** Ask the user to switch to a high-reasoning model (e.g., Opus, Neon, or Carbon), then design and write `plans/NNN-<slug>.md` and update `docs/SRS.md` (FRs/NFRs) and `plans/MASTER_PLAN.md`.
   3. **Execution:** Once the plan is finalized, ask the user to switch to a fast execution model (e.g., Hydrogen or Helium), then check out the `feature/<feature-branch>` branch(es) the user created and execute the plan.
   4. **Review & Merge:** When execution & quality gates pass, provide commit message + description (if the user is committing manually) and PR/review next steps so the user can move the issue to `In Review`, approve, and merge to `dev` (`Done`).
