@@ -12,12 +12,24 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 
 | Plan | Milestone / Slice | Target Repo(s) | Status | Notes |
 |---|---|---|---|---|
-| `000` | Workspace, CI/CD & Repo Baselines (Django `/api/v1/health`, Next.js shell, Compose Postgres, `.env.example`, GitHub Actions CI) | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Planned (Next) | Establishes runnable baseline across all 3 repos |
-| `001` | Custom User Model, Auth & Role/Staff-Grant Authorization | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Owner, staff-grant, superadmin server-side enforcement |
-| `002` | Device Registry, Sensor Capabilities & Per-Device Credentials | `Motion-Node-API` | Backlog | Unique serial + separate device auth |
-| `003` | Recording Sessions & Idempotent Telemetry Batch Ingestion | `Motion-Node-API` | Backlog | Raw payload + typed samples, transactions, acks |
-| `004` | Docker Device Simulator (Contract-Compliant) | `Motion-Node` | Backlog | Seeded scenarios, offline/retry/duplicate replay |
-| `005` | Frontend MVP: Auth, Device List/Detail & Live Session Monitoring | `Motion-Node-Web` | Backlog | Independent online/recording/sync states, REST polling |
-| `006` | Session Browsing, Data Export & Controlled Bulk Archive/Delete | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Role-enforced lifecycle management |
-| `007` | Production VPS Setup & `prod` CD Pipelines | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Backlog | Docker Compose, Nginx SSL, host/private Postgres, backups |
-| `008+` | ESP32-C3 Firmware (SoftAP Provisioning, Sensor Drivers, NVS/Buffer, HTTPS Upload) | `Motion-Node` | Backlog | After simulator + API pipeline is verified |
+| `000` | Workspace & repository baselines (Compose Postgres, Django health, Next.js shell, CI) | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Executed | Issues 1–3 (pending PRs) |
+| `001` | Custom user auth & role/staff-grant authorization | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Owner, staff-grant, superadmin server-side enforcement |
+| `002` | Device registry, sensor capabilities & per-device credentials | `Motion-Node-API` | Backlog | Unique serial + separate device auth |
+| `003` | Recording sessions & idempotent telemetry batch ingestion | `Motion-Node-API` | Backlog | Raw payload + typed samples, transactions, acks |
+| `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Backlog | Seeded scenarios, offline/retry/duplicate replay |
+| `005` | Frontend MVP: device list/detail & live session monitoring | `Motion-Node-Web` | Backlog | Independent online/recording/sync states, REST polling |
+| `006` | Session browsing, export & controlled bulk archive/delete | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Role-enforced lifecycle management |
+| `007` | Production VPS setup & `prod` CD pipelines | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Backlog | Decide: build-on-VPS (UniLink style) vs GHCR images |
+| `008+` | ESP32-C3 firmware (SoftAP provisioning, drivers, buffer, HTTPS upload) | `Motion-Node` | Backlog | After simulator + API pipeline is verified |
+
+## Issue Registry
+
+Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.`) stay in the parent's repo. Max depth 3.
+
+| No. | Title | Repo | Parent | Branch | Plan | Status |
+|---|---|---|---|---|---|---|
+| 1. | Workspace baseline: local PostgreSQL compose, env template and workspace CI | `Motion-Node` | — | `feature/workspace-baseline` | `000` | In Review (pending PR) |
+| 2. | Backend baseline: Django + DRF skeleton with health endpoint and CI | `Motion-Node-API` | — | `feature/backend-baseline` | `000` | In Review (pending PR) |
+| 3. | Frontend baseline: Next.js + Tailwind + shadcn/ui shell and CI | `Motion-Node-Web` | — | `feature/frontend-baseline` | `000` | In Review (pending PR) |
+
+Next free top-level number: **4**

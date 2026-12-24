@@ -1,0 +1,32 @@
+name: Workspace CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  workspace-checks:
+    name: Compose & Public-Repo Hygiene
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config -q
+          rm -f .env
+
+      - name: Check for accidentally tracked secrets or env files
+        run: |
+          BAD_FILES=$(git ls-files | grep -E '(^\.env$|\.env\.[^e]|.*\.pem$|.*\.key$|.*\.crt$)' || true)
+          if [ -n "$BAD_FILES" ]; then
+            echo "ERROR: Forbidden secret/env files tracked in git:" >&2
+            echo "$BAD_FILES" >&2
+            exit 1
+          fi
+          echo "No forbidden secret/env files tracked."

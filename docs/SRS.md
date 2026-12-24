@@ -157,6 +157,8 @@ Samples shall include a monotonically increasing sequence value and a monotonic 
 | NFR-15 | Battery runtime, charging rate, current consumption and thermal limits shall be measured and documented before final claims. | TBD |
 | NFR-16 | Live dashboard latency target shall be agreed; initial software prototype may use 1-2 second polling until measured. | TBD |
 | NFR-17 | Database backup and restore shall be tested before production use. | P1 |
+| NFR-18 | Each repository shall run automated CI (lint, type checks, tests, build) on every pull request and push to `dev` and `main`. | P1 |
+| NFR-19 | A new developer shall be able to start the database, API and frontend locally using documented commands and committed `.env.example` templates. | P1 |
 
 ## 7. Security requirements
 

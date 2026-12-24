@@ -13,6 +13,7 @@ Read these before changing architecture or implementing features:
 3. `docs/architecture/system-architecture.md` and `.svg` — selected architecture and diagram.
 4. `docs/device/telemetry-contract.md` — common contract for the simulator and real firmware.
 5. `docs/implementation/roadmap.md` — phased implementation plan.
+6. `docs/development/local-setup.md` — local setup and quality-gate commands.
 
 The documents deliberately distinguish **confirmed decisions**, **proposed design**, and **TBD items**. Do not silently convert a proposed target into an achieved specification.
 
@@ -26,7 +27,7 @@ The documents deliberately distinguish **confirmed decisions**, **proposed desig
 - Device-to-server transport: HTTPS JSON batches with per-device credentials, sequence numbers, idempotent batch IDs and acknowledgements.
 - Device provisioning: ESP32 SoftAP setup flow; Wi-Fi credentials remain on the device in protected NVS storage and are never sent to Django.
 - Data organization: each recording is a `RecordingSession`; telemetry batches and typed sample records belong to that session.
-- Deployment: GitHub Actions builds images; publish to GHCR; deploy to the VPS with Docker Compose. PostgreSQL is private to the Docker network and persists on a named volume with backups.
+- Deployment: merging a PR into `prod` (API and Web repos) triggers GitHub Actions CD to the VPS with Docker Compose (build-on-VPS vs GHCR images decided in Plan 007). PostgreSQL is never publicly exposed and persists with backups.
 
 ## Planned repository layout
 

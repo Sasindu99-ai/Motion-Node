@@ -115,10 +115,10 @@ Suggested UI areas: authentication; device list; device detail/status; live meas
 
 ## 9. Deployment and CI/CD
 
-Use the existing `Motion-Node` GitHub repository as a monorepo. Suggested top-level directories are in `README.md`.
+Use three coordinated repositories: `Motion-Node` (docs, plans, simulator, firmware, infra), `Motion-Node-API` (`backend/`) and `Motion-Node-Web` (`frontend/`). Branch flow: `feature/*` -> `dev` -> `main`; API and Web also have `prod`, whose PR merge triggers CD to the VPS.
 
 - CI on pull requests: backend tests/lint, frontend lint/type-check/build, simulator tests, contract/schema checks, Docker image build.
-- Main branch deployment: build tagged images, publish to GitHub Container Registry (GHCR), connect to the VPS, pull images, run database migrations as a controlled release step, and update Docker Compose services.
+- `prod` deployment: run the quality gate, then update the VPS (mechanism — build on the VPS over SSH vs pull GHCR images — decided in Plan 007), run database migrations as a controlled release step, and update Docker Compose services.
 - VPS Compose services: reverse proxy, frontend, Django API, PostgreSQL, and (if Channels is enabled) Redis. The simulator is dev/test-only and should not be publicly exposed.
 - PostgreSQL is reachable only over the private Docker network (e.g. hostname `db`, port 5432). Do not publish 5432 to the public interface. Use a persistent named volume and automated off-server backups.
 - Store production secrets in VPS environment/secrets and GitHub Actions environment secrets; never in the repository. Use HTTPS, secure cookies, production Django settings, health checks, logs and a rollback path.
