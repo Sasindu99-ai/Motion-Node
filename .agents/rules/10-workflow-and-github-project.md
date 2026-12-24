@@ -20,6 +20,8 @@ description: 3-repo GitHub Project workflow, issue numbering, branch naming, use
 | `CB` | Issues and `feature/*` branches are created **and** the model is switched to a reasoning model | Start/continue **planning** (Phase 2) |
 | `CMR` | Model switched to a reasoning model (Opus / Neon / Carbon) | Start/continue **planning** |
 | `CME` | Model switched to an execution model (Hydrogen / Helium) | Check out the user-created `feature/*` branches and **execute** the finalized plan |
+| `IC` | Issues closed on GitHub Project | Mark issues `Done` in `plans/MASTER_PLAN.md` |
+| `PRM` | PRs merged into `dev` | Pull `dev` across affected repos, mark issues/plan `Done`, and prepare the next slice |
 
 ## 3. Standard Sequence for Every Task / Slice
 

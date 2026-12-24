@@ -12,7 +12,7 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 
 | Plan | Milestone / Slice | Target Repo(s) | Status | Notes |
 |---|---|---|---|---|
-| `000` | Workspace & repository baselines (Compose Postgres, Django health, Next.js shell, CI) | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Executed | Issues 1–3 (pending PRs) |
+| `000` | Workspace & repository baselines (Compose Postgres, Django health, Next.js shell, CI) | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Done | Issues 1–3 merged to `dev` |
 | `001` | Custom user auth & role/staff-grant authorization | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Owner, staff-grant, superadmin server-side enforcement |
 | `002` | Device registry, sensor capabilities & per-device credentials | `Motion-Node-API` | Backlog | Unique serial + separate device auth |
 | `003` | Recording sessions & idempotent telemetry batch ingestion | `Motion-Node-API` | Backlog | Raw payload + typed samples, transactions, acks |
@@ -28,8 +28,8 @@ Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.
 
 | No. | Title | Repo | Parent | Branch | Plan | Status |
 |---|---|---|---|---|---|---|
-| 1. | Workspace baseline: local PostgreSQL compose, env template and workspace CI | `Motion-Node` | — | `feature/workspace-baseline` | `000` | In Review (pending PR) |
-| 2. | Backend baseline: Django + DRF skeleton with health endpoint and CI | `Motion-Node-API` | — | `feature/backend-baseline` | `000` | In Review (pending PR) |
-| 3. | Frontend baseline: Next.js + Tailwind + shadcn/ui shell and CI | `Motion-Node-Web` | — | `feature/frontend-baseline` | `000` | In Review (pending PR) |
+| 1. | Workspace baseline: local PostgreSQL compose, env template and workspace CI | `Motion-Node` | — | `feature/workspace-baseline` | `000` | Done |
+| 2. | Backend baseline: Django + DRF skeleton with health endpoint and CI | `Motion-Node-API` | — | `feature/backend-baseline` | `000` | Done |
+| 3. | Frontend baseline: Next.js + Tailwind + shadcn/ui shell and CI | `Motion-Node-Web` | — | `feature/frontend-baseline` | `000` | Done |
 
 Next free top-level number: **4**
