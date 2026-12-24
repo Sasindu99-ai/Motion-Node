@@ -1,26 +1,24 @@
 ---
 name: motionnode-execute-plan
-description: Execute a numbered MotionNode plan (plans/NNN-*.md) on the user-created feature branches, verify quality gates, write a completion summary in plans/summary/, and move the plan to plans/executed/.
+description: After CME, execute a finalized MotionNode plan (plans/NNN-*.md) on the user-created feature branches, verify quality gates, write the summary, archive the plan, and hand over commit messages and PR steps.
 ---
 
 # MotionNode — Execute a Plan
 
-Use this skill when the user asks to execute a finalized plan `plans/NNN-*.md` (after switching to an execution model like Hydrogen / Helium).
+Use when the user replies `CME` (execution model active) for a plan marked `Status: Final`.
 
 ## Steps
 
-1. **Read the plan & context:** Read `plans/NNN-<slug>.md` completely, along with relevant sections of `docs/SRS.md`, `docs/device/telemetry-contract.md`, and `.agents/rules/`.
-2. **Checkout feature branches & verify preconditions:**
-   - Check out the `feature/<feature-branch>` branch(es) the user created in the target repo(s) (`Motion-Node`, `backend/`, `frontend/`).
-   - Verify all preconditions in the plan are met; if unmet, stop and report.
-3. **Implement & test:**
-   - Follow the plan's scope strictly; do not add unrequested features.
-   - Add/update tests in the same change.
-   - Run the applicable checks from `.agents/rules/50-quality-gate.md`. Do not declare completion if any check fails.
-4. **Archive the plan:**
-   - Create `plans/summary/NNN-<slug>.md` summarizing: files changed per repo, tests/checks run with observed results, any SRS/Master Plan updates, and PR instructions.
-   - Move `plans/NNN-<slug>.md` to `plans/executed/NNN-<slug>.md`.
-   - Update `plans/MASTER_PLAN.md` status for `NNN` to `Executed`.
-5. **Report commit & PR next steps:**
-   - If the user is committing manually, provide a clear **commit message** and **commit description** per repo.
-   - Confirm the `feature/<feature-branch>` -> `dev` PR(s) ready for the user to move to `In Review`, approve, and merge (`Done`).
+1. **Read** `plans/NNN-<slug>.md` fully plus the relevant `docs/` sections and `.agents/rules/`.
+2. **Check out branches:** in each target repo (`.`, `backend/`, `frontend/`) run `git fetch` and check out the user-created `feature/<feature-branch>`. If a branch is missing, stop and ask.
+3. **Verify preconditions**; if unmet, stop and report.
+4. **Implement** strictly within scope; add tests in the same change.
+5. **Run the quality gate** from `.agents/rules/50-quality-gate.md` and record the observed results. Never claim a check passed without running it.
+6. **Archive:**
+   - write `plans/summary/NNN-<slug>.md` (files changed per repo, checks run + results, doc updates, follow-ups);
+   - move the plan to `plans/executed/NNN-<slug>.md`;
+   - mark the plan `Executed` and its issues `In Review (pending PR)` in `plans/MASTER_PLAN.md`.
+7. **Hand over**, per repo:
+   - commit message (title) + commit description (body);
+   - PR to open after pushing: `feature/<feature-branch>` -> `dev`, with suggested PR title and `Closes #<n>` lines;
+   - any post-merge manual steps (branch protection, secrets, settings).

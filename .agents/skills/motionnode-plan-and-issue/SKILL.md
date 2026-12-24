@@ -1,29 +1,26 @@
 ---
 name: motionnode-plan-and-issue
-description: Prepare GitHub issues and feature branches across the 3 repos, then write a numbered plan in plans/ and update SRS/Master Plan.
+description: Prepare numbered GitHub issues and feature branches across the 3 repos, then (after CB/CMR) write a numbered plan in plans/ and update SRS and the Master Plan.
 ---
 
 # MotionNode — Issue Setup & Planning
 
-Use this skill when starting a new feature, sprint slice, or architectural step.
+Follow `.agents/rules/10-workflow-and-github-project.md` (numbering, shortcuts, sequence).
 
-## Phase A — Issue & Branch Instructions (Before Planning)
+## Phase A — Issue & branch instructions (before planning)
 
-1. Identify which repo(s) are affected: `Motion-Node`, `Motion-Node-API`, and/or `Motion-Node-Web`.
-2. Give the user clear instructions to set up in GitHub / GitHub Project:
-   - Target repo(s)
-   - Issue titles and brief scopes (use parent/sub-issues **only within the same repo**; for multi-repo slices, create a standalone issue in each affected repo and cross-link them in the descriptions/GitHub Project)
-   - Exact `feature/<feature-branch>` name(s) to create from `dev`
-   - Opening draft/linked PR(s) to `dev` (moves issue to `In Progress`)
-3. Wait for the user to complete those steps manually and confirm.
+1. Identify affected repo(s): `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web`.
+2. Read the Issue Registry in `plans/MASTER_PLAN.md` to find the next free top-level number.
+3. Give the user a table with, per issue: number + title (`1.`, `1.1.`, `1.1.1.` — max depth 3, no plan numbers), repo, parent (same repo only), short scope, and exact `feature/<feature-branch>` name (from `dev`).
+4. Remind the user that PRs are opened only after the work is committed and pushed.
+5. Wait for `CB` (branches created + reasoning model) or confirmation followed by `CMR`.
 
-## Phase B — Planning (High-Reasoning Model)
+## Phase B — Planning (reasoning model)
 
-1. **Model check:** Ask the user to switch to a high-reasoning model (e.g., Opus / Neon / Carbon) before drafting the plan.
-2. **Load context:** Read `docs/SRS.md`, `docs/architecture/system-architecture.md`, `docs/device/telemetry-contract.md`, and `plans/MASTER_PLAN.md`.
-3. **Determine next plan number:** Check `plans/` and `plans/executed/` for the highest `NNN-` number and increment by 1 (starting at `000`).
-4. **Write `plans/NNN-<slug>.md`:** Include Objective, Scope (In/Out), Repo(s), Issue(s) & Branch name(s), SRS Traceability, Preconditions, Implementation steps per repo, and Quality Gate acceptance checks.
-5. **Update living docs:**
-   - Add/refine FRs and NFRs in `docs/SRS.md` as needed.
-   - Update `plans/MASTER_PLAN.md` with the new plan entry.
-6. **Hand off for execution:** Ask the user to switch to a fast execution model (e.g., Hydrogen / Helium) before executing `plans/NNN-<slug>.md`.
+1. If not already confirmed, ask the user to switch to Opus / Neon / Carbon.
+2. Read `docs/SRS.md`, `docs/architecture/system-architecture.md`, `docs/device/telemetry-contract.md`, `plans/MASTER_PLAN.md`.
+3. Next plan number = highest `NNN` across `plans/` and `plans/executed/` + 1.
+4. Draft `plans/NNN-<slug>.md`: Objective, Scope (in/out), Issues & branches, SRS traceability, Decisions (confirmed / open), Preconditions, Implementation steps per repo, Tests & quality gate, Post-merge manual steps.
+5. Discuss open decisions with the user and finalize the plan; mark it `Status: Final`.
+6. Update `docs/SRS.md` (FR/NFR changes) and `plans/MASTER_PLAN.md` (roadmap row + Issue Registry).
+7. Ask the user to switch to Hydrogen / Helium and reply `CME` to start execution.

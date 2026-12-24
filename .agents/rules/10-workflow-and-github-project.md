@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: 3-repo GitHub Project workflow, issue/branch naming, commit messages, plan lifecycle, SRS/master-plan updates, and model-switching sequence.
+description: 3-repo GitHub Project workflow, issue numbering, branch naming, user shortcuts (CB/CMR/CME), commit messages, plan lifecycle, SRS/master-plan updates, and model-switching sequence.
 ---
 
 # Workflow & GitHub Project Rules
@@ -13,35 +13,61 @@ description: 3-repo GitHub Project workflow, issue/branch naming, commit message
 | `Motion-Node-API` | `backend/` | `Sasindu99-ai/Motion-Node-API` | Django + DRF + PostgreSQL API |
 | `Motion-Node-Web` | `frontend/` | `Sasindu99-ai/Motion-Node-Web` | Next.js App Router + TypeScript + Tailwind + shadcn/ui |
 
-## 2. GitHub Project & Branching Lifecycle
+## 2. User Shortcuts
 
-- **Sprint cadence:** 1-week sprints on the GitHub Project board (`Backlog` -> `Ready` -> `In Progress` -> `In Review` -> `Done`).
-- **Default branch:** `dev` on all three repositories.
-- **Standard step-by-step sequence for each new task/slice:**
-  1. **Issue & Branch Setup (before planning):** Tell the user which repo(s) to use, what issues to create on the GitHub Project (use parent/sub-issues **only within the same repo**; cross-link issues across different repos by reference), exact `feature/<feature-branch>` name(s) to create from `dev`, and PR(s) to open to `dev` (so the board moves to `In Progress`). Wait for the user to complete this and confirm.
-  2. **Planning:** Ask the user to switch to a high-reasoning model (e.g., Opus, Neon, or Carbon), then design and write `plans/NNN-<slug>.md` and update `docs/SRS.md` (FRs/NFRs) and `plans/MASTER_PLAN.md`.
-  3. **Execution:** Once the plan is finalized, ask the user to switch to a fast execution model (e.g., Hydrogen or Helium), then check out the `feature/<feature-branch>` branch(es) the user created and execute the plan.
-  4. **Review & Merge:** When execution & quality gates pass, provide commit message + description (if the user is committing manually) and PR/review next steps so the user can move the issue to `In Review`, approve, and merge to `dev` (`Done`).
-- **Milestones & Production:**
-  - Major completed parts: PR `dev` -> `main`.
-  - Production CD (`Motion-Node-API` and `Motion-Node-Web` only): PR merge to `prod` triggers automated deployment to the VPS.
+| User says | Meaning | Agent's next action |
+|---|---|---|
+| `CB` | Issues and `feature/*` branches are created **and** the model is switched to a reasoning model | Start/continue **planning** (Phase 2) |
+| `CMR` | Model switched to a reasoning model (Opus / Neon / Carbon) | Start/continue **planning** |
+| `CME` | Model switched to an execution model (Hydrogen / Helium) | Check out the user-created `feature/*` branches and **execute** the finalized plan |
 
-## 3. Manual Commit Guidance
+## 3. Standard Sequence for Every Task / Slice
 
-Whenever the user needs to commit changes manually, **always** provide:
-- **Commit message (title):** concise imperative summary (e.g. `feat(api): add device registry endpoint`).
-- **Commit description (body):** brief bullet points or explanation of what changed and why.
+1. **Issue & branch setup (before planning).** Tell the user:
+   - target repo(s);
+   - issues to create, using the numbering scheme in §4;
+   - exact `feature/<feature-branch>` names to create from `dev`.
+   Then wait for the user to do this manually and confirm (usually with `CB`).
+2. **Planning (reasoning model).** If the user has not confirmed a reasoning model, ask them to switch (Opus / Neon / Carbon). Discuss open decisions, then write `plans/NNN-<slug>.md` and update `docs/SRS.md` (FRs/NFRs) and `plans/MASTER_PLAN.md`.
+3. **Execution (execution model).** Once the plan is finalized, ask the user to switch to Hydrogen / Helium. After `CME`, check out the user-created `feature/*` branch(es) in the correct repo(s) and execute the plan.
+4. **Commit, PR, review & merge.** When the quality gates pass:
+   - give a **commit message + description** per repo (see §6);
+   - tell the user to open the PR(s) `feature/<feature-branch>` -> `dev` **after committing/pushing** (PRs cannot be opened on an empty branch). Opening the PR moves the issue to `In Progress`;
+   - the user then moves the issue to `In Review`, reviews/approves on GitHub, and merges (issue auto-closes -> `Done`). Use `Closes #<n>` lines in the PR description so linked issues close on merge.
 
-## 4. Plans & Documentation Lifecycle
+## 4. GitHub Issue Numbering & Hierarchy
+
+- Board: GitHub Project with `Backlog` -> `Ready` -> `In Progress` -> `In Review` -> `Done`, 1-week sprints. New issues auto-land in `Backlog`; the user moves sprint work to `Ready`.
+- Prefix every issue title with a hierarchical number, **max depth 3**:
+  - `1. <title>` — top-level issue
+  - `1.1. <title>` — sub-issue of `1.`
+  - `1.1.1. <title>` — sub-issue of `1.1.` (deepest level allowed)
+- Top-level numbers are **global and sequential across the whole GitHub Project** (all three repos share one sequence). Check the Issue Registry in `plans/MASTER_PLAN.md` for the next free number.
+- **Sub-issues must live in the same repo as their parent** (GitHub cannot link sub-issues across repositories). For cross-repo work, create separate top-level issues in each repo and cross-reference them in the issue body (e.g. `Related: Sasindu99-ai/Motion-Node-API#2`).
+- **Do not put plan numbers** (`Plan 000`, `000-...`) in issue titles. The mapping issue -> plan is kept only in `plans/MASTER_PLAN.md`.
+- Branches: one `feature/<feature-branch>` per top-level issue by default. Sub-issues are delivered on the parent's branch/PR (listed as `Closes #..` lines) unless the plan explicitly gives them their own branch.
+
+## 5. Milestones & Production
+
+- Major completed parts: PR `dev` -> `main`.
+- Production CD (`Motion-Node-API` and `Motion-Node-Web` only): PR merge to `prod` triggers automated deployment to the VPS.
+
+## 6. Manual Commit Guidance
+
+Whenever the user needs to commit changes manually, **always** provide, per repo:
+- **Commit message (title):** concise imperative Conventional-Commit summary (e.g. `feat(api): add device registry endpoint`).
+- **Commit description (body):** brief bullet points explaining what changed and why.
+
+## 7. Plans & Documentation Lifecycle
 
 - Save plans in `plans/` numbered sequentially: `000-<slug>.md`, `001-<slug>.md`, etc.
 - Once a plan is executed and verified:
   1. Write a concise completion summary in `plans/summary/NNN-<slug>.md`.
   2. Move `plans/NNN-<slug>.md` to `plans/executed/NNN-<slug>.md`.
-- Continuously update `docs/SRS.md` (FRs and NFRs) and `plans/MASTER_PLAN.md` as requirements and scope evolve issue-by-issue.
+- Continuously update `docs/SRS.md` (FRs and NFRs) and `plans/MASTER_PLAN.md` (roadmap + Issue Registry) as requirements and scope evolve issue-by-issue.
 
-## 5. Model Usage Protocol
+## 8. Model Usage Protocol
 
 The agent cannot switch its own active chat model. Always ask the user to switch manually:
-- **Before planning / architecture / SRS updates:** ask to switch to a high-reasoning model (e.g., Opus, Neon, or Carbon).
-- **Before executing a finalized `plans/NNN-*.md`:** ask to switch to a fast, token-efficient execution model (e.g., Hydrogen or Helium).
+- **Before planning / architecture / SRS updates:** a high-reasoning model (Opus, Neon, or Carbon).
+- **Before executing a finalized `plans/NNN-*.md`:** a fast, token-efficient execution model (Hydrogen or Helium).
