@@ -17,7 +17,7 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 | `002` | Device registry, sensor capabilities & per-device credentials | `Motion-Node-API` | Done | Issue 6 merged to `dev` |
 | `003` | Recording sessions & idempotent telemetry batch ingestion | `Motion-Node-API` | Done | Issue 7 merged to `dev` |
 | `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Done | Issue 8 merged to `dev` |
-| `005` | Frontend MVP: device list/detail & live session monitoring | `Motion-Node-Web` | Backlog | Independent online/recording/sync states, REST polling |
+| `005` | Frontend MVP: device list/detail & live session monitoring | `Motion-Node-Web` | Executed | Issue 9 (pending PR) |
 | `006` | Session browsing, export & controlled bulk archive/delete | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Role-enforced lifecycle management |
 | `007` | Production VPS setup & `prod` CD pipelines | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Backlog | Decide: build-on-VPS (UniLink style) vs GHCR images |
 | `008+` | ESP32-C3 firmware (SoftAP provisioning, drivers, buffer, HTTPS upload) | `Motion-Node` | Backlog | After simulator + API pipeline is verified |
@@ -36,5 +36,6 @@ Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.
 | 6. | Device models, sensor capabilities, device registry, access grants, and per-device credentials | `Motion-Node-API` | — | `feature/device-registry-and-auth` | `002` | Done |
 | 7. | Recording sessions, idempotent telemetry batch ingestion, typed sample storage, and session query/archive APIs | `Motion-Node-API` | — | `feature/telemetry-ingestion` | `003` | Done |
 | 8. | Contract-compliant Python & Docker device simulator with seeded scenarios, offline buffer, retry/duplicate replay, and CI tests | `Motion-Node` | — | `feature/device-simulator` | `004` | Done |
+| 9. | Device list, device detail, admin device registration/access grants, and live session monitoring dashboard | `Motion-Node-Web` | — | `feature/devices-and-live-dashboard` | `005` | In Review (pending PR) |
 
-Next free top-level number: **9**
+Next free top-level number: **10**
