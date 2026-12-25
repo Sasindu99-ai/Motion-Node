@@ -27,7 +27,7 @@ description: 3-repo GitHub Project workflow, issue numbering, branch naming, use
 
 1. **Issue & branch setup (before planning).** Tell the user:
    - target repo(s);
-   - issues to create, using the numbering scheme in §4;
+   - issues to create, using the numbering scheme in §4, with **Priority** (`Critical`, `Major`, `Minor`) and **Size** (`XS`, `S`, `M`, `L`, `XL`);
    - exact `feature/<feature-branch>` names to create from `dev`.
    Then wait for the user to do this manually and confirm (usually with `CB`).
 2. **Planning (reasoning model).** If the user has not confirmed a reasoning model, ask them to switch (Opus / Neon / Carbon). Discuss open decisions, then write `plans/NNN-<slug>.md` and update `docs/SRS.md` (FRs/NFRs) and `plans/MASTER_PLAN.md`.

@@ -11,7 +11,7 @@ Follow `.agents/rules/10-workflow-and-github-project.md` (numbering, shortcuts, 
 
 1. Identify affected repo(s): `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web`.
 2. Read the Issue Registry in `plans/MASTER_PLAN.md` to find the next free top-level number.
-3. Give the user a table with, per issue: number + title (`1.`, `1.1.`, `1.1.1.` — max depth 3, no plan numbers), repo, parent (same repo only), short scope, and exact `feature/<feature-branch>` name (from `dev`).
+3. Give the user a table with, per issue: number + title (`1.`, `1.1.`, `1.1.1.` — max depth 3, no plan numbers), repo, parent (same repo only), **Priority** (`Critical`, `Major`, `Minor`), **Size** (`XS`, `S`, `M`, `L`, `XL`), short scope, and exact `feature/<feature-branch>` name (from `dev`).
 4. Remind the user that PRs are opened only after the work is committed and pushed.
 5. Wait for `CB` (branches created + reasoning model) or confirmation followed by `CMR`.
 
