@@ -105,6 +105,7 @@ Priorities: **P1** = required for the first integrated prototype; **P2** = impor
 | FR-28 | The system shall record software/device test evidence and validation results. | P1 | Test record review. |
 | FR-29 | The system shall allow a superadmin to create user accounts, assign roles (`user`, `staff`, `superadmin`), and activate or deactivate accounts, recording an append-only audit log entry for each administrative action. | P1 | Superadmin API/UI tests and audit-log assertions. |
 | FR-30 | The system shall allow a superadmin to issue, rotate and revoke per-device credentials (returning the raw secret only once at issuance) and manage user or group staff device-access grants, recording an audit log entry for each action. | P1 | Credential rotation/revocation, grant expiry and audit-log tests. |
+| FR-31 | When an authenticated device submits a telemetry batch that fails schema-version or payload validation, the API shall reject it with structured validation errors and record a bounded quarantine diagnostic entry (excluding forbidden secret fields). | P1 | Malformed-batch and unknown-schema quarantine tests. |
 
 ## 4. External interface requirements
 
@@ -163,6 +164,7 @@ Samples shall include a monotonically increasing sequence value and a monotonic 
 | NFR-19 | A new developer shall be able to start the database, API and frontend locally using documented commands and committed `.env.example` templates. | P1 |
 | NFR-20 | Human authentication endpoints shall enforce configurable rate limiting and generic credential-failure responses to mitigate brute-force and account-enumeration attacks. | P1 |
 | NFR-21 | Per-device credentials shall be stored only as cryptographic hashes (never in plaintext), and device API endpoints shall reject human session cookies and cross-device serial mismatches. | P1 |
+| NFR-22 | Telemetry batch ingestion shall enforce configurable payload-size and sample-count limits, validate finite numeric values, and use bulk database inserts within an atomic transaction. | P1 |
 
 ## 7. Security requirements
 

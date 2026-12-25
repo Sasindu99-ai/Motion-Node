@@ -27,10 +27,10 @@ The simulator and ESP32 firmware must produce the same contract. Keep this docum
       }
     ],
     "gnss": [
-      {"sequence": 21, "time_utc": "2026-12-23T12:00:00.000Z", "lat_deg": 7.25, "lon_deg": 80.59, "alt_m": 500.0, "fix_quality": 3, "satellites": 10}
+      {"sequence": 21, "time_monotonic_us": 42000000, "time_utc": "2026-12-23T12:00:00.000Z", "lat_deg": 7.25, "lon_deg": 80.59, "alt_m": 500.0, "fix_quality": 3, "satellites": 10}
     ],
     "environment": [
-      {"sequence": 21, "time_utc": "2026-12-23T12:00:00.000Z", "pressure_pa": 100800.0, "temperature_c": 28.4, "relative_humidity_pct": 65.0}
+      {"sequence": 21, "time_monotonic_us": 42000000, "time_utc": "2026-12-23T12:00:00.000Z", "pressure_pa": 100800.0, "temperature_c": 28.4, "relative_humidity_pct": 65.0}
     ]
   }
 }
@@ -43,9 +43,9 @@ This is an illustrative schema, not a frozen sensor calibration or final unit de
 1. `device_serial` identifies the registered physical device. Authentication is provided separately by a unique device credential in the HTTPS request.
 2. `session_id` is a UUID created once per acquisition run and persisted locally until closed/synchronized.
 3. `batch_id` is a UUID generated once per batch and reused on retry. Server uniqueness makes retries idempotent.
-4. Sample sequence numbers are monotonically increasing per device stream or per sensor stream. The exact convention must be chosen and documented before implementation.
-5. `time_monotonic_us` preserves timing even if wall-clock time is not synchronized. UTC timestamps are added when a valid clock is available; do not invent timestamps.
-6. Server acknowledgement includes accepted batch ID and accepted sequence ranges. Device removes a local batch only after valid acknowledgement.
+4. Sample sequence numbers are monotonically increasing (`>= 0`) **per sensor stream** (`imu`, `gnss`, `environment`) within a `session_id`. Envelope `first_sample_sequence` and `last_sample_sequence` are optional summary fields; authoritative deduplication uses `(session_id, sequence)` per stream.
+5. `time_monotonic_us` (`>= 0`) is required on every sample across `imu`, `gnss` and `environment` to preserve timing even when wall-clock time is not synchronized. `time_utc` (and `created_at_device_utc`) are optional/nullable and added only when a valid clock is available; do not invent timestamps.
+6. Server acknowledgement includes accepted `batch_id`, `duplicate` flag, and per-stream `accepted_sequences` (`first`, `last`, `inserted`, `deduplicated`). Device removes a local batch only after valid acknowledgement.
 7. Validate payload size, field ranges, units and schema version. Unknown schema versions are rejected with a clear response or quarantined; never silently reinterpret them.
 8. Batches can contain different counts for IMU, GNSS and environmental samples because sensors may run at different rates.
 9. Sample rate shown in the dashboard is derived from sample timestamps, not HTTP batch frequency.
