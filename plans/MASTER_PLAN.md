@@ -13,7 +13,7 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 | Plan | Milestone / Slice | Target Repo(s) | Status | Notes |
 |---|---|---|---|---|
 | `000` | Workspace & repository baselines (Compose Postgres, Django health, Next.js shell, CI) | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Done | Issues 1–3 merged to `dev` |
-| `001` | Custom user auth & role/staff-grant authorization | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Owner, staff-grant, superadmin server-side enforcement |
+| `001` | Custom user auth & role/staff-grant authorization | `Motion-Node-API`, `Motion-Node-Web` | Executed | Issues 4–5 (pending PRs) |
 | `002` | Device registry, sensor capabilities & per-device credentials | `Motion-Node-API` | Backlog | Unique serial + separate device auth |
 | `003` | Recording sessions & idempotent telemetry batch ingestion | `Motion-Node-API` | Backlog | Raw payload + typed samples, transactions, acks |
 | `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Backlog | Seeded scenarios, offline/retry/duplicate replay |
@@ -31,5 +31,7 @@ Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.
 | 1. | Workspace baseline: local PostgreSQL compose, env template and workspace CI | `Motion-Node` | — | `feature/workspace-baseline` | `000` | Done |
 | 2. | Backend baseline: Django + DRF skeleton with health endpoint and CI | `Motion-Node-API` | — | `feature/backend-baseline` | `000` | Done |
 | 3. | Frontend baseline: Next.js + Tailwind + shadcn/ui shell and CI | `Motion-Node-Web` | — | `feature/frontend-baseline` | `000` | Done |
+| 4. | User authentication, roles, and server-side authorization foundation | `Motion-Node-API` | — | `feature/user-auth-and-roles` | `001` | In Review (pending PR) |
+| 5. | Authentication UI, session handling, and role-aware navigation shell | `Motion-Node-Web` | — | `feature/auth-and-nav-shell` | `001` | In Review (pending PR) |
 
-Next free top-level number: **4**
+Next free top-level number: **6**

@@ -103,6 +103,7 @@ Priorities: **P1** = required for the first integrated prototype; **P2** = impor
 | FR-26 | The system shall provide analysis, reporting and export features for completed sessions. | P2 | Report/export acceptance test; formats TBD. |
 | FR-27 | The simulator shall generate contract-compliant synthetic IMU, GNSS and environmental data for software development and testing. | P1 | Simulator contract/integration tests. |
 | FR-28 | The system shall record software/device test evidence and validation results. | P1 | Test record review. |
+| FR-29 | The system shall allow a superadmin to create user accounts, assign roles (`user`, `staff`, `superadmin`), and activate or deactivate accounts, recording an append-only audit log entry for each administrative action. | P1 | Superadmin API/UI tests and audit-log assertions. |
 
 ## 4. External interface requirements
 
@@ -159,6 +160,7 @@ Samples shall include a monotonically increasing sequence value and a monotonic 
 | NFR-17 | Database backup and restore shall be tested before production use. | P1 |
 | NFR-18 | Each repository shall run automated CI (lint, type checks, tests, build) on every pull request and push to `dev` and `main`. | P1 |
 | NFR-19 | A new developer shall be able to start the database, API and frontend locally using documented commands and committed `.env.example` templates. | P1 |
+| NFR-20 | Human authentication endpoints shall enforce configurable rate limiting and generic credential-failure responses to mitigate brute-force and account-enumeration attacks. | P1 |
 
 ## 7. Security requirements
 
