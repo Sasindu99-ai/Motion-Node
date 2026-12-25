@@ -14,7 +14,7 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 |---|---|---|---|---|
 | `000` | Workspace & repository baselines (Compose Postgres, Django health, Next.js shell, CI) | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Done | Issues 1–3 merged to `dev` |
 | `001` | Custom user auth & role/staff-grant authorization | `Motion-Node-API`, `Motion-Node-Web` | Done | Issues 4–5 merged to `dev` |
-| `002` | Device registry, sensor capabilities & per-device credentials | `Motion-Node-API` | Executed | Issue 6 (pending PR) |
+| `002` | Device registry, sensor capabilities & per-device credentials | `Motion-Node-API` | Done | Issue 6 merged to `dev` |
 | `003` | Recording sessions & idempotent telemetry batch ingestion | `Motion-Node-API` | Backlog | Raw payload + typed samples, transactions, acks |
 | `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Backlog | Seeded scenarios, offline/retry/duplicate replay |
 | `005` | Frontend MVP: device list/detail & live session monitoring | `Motion-Node-Web` | Backlog | Independent online/recording/sync states, REST polling |
@@ -33,6 +33,6 @@ Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.
 | 3. | Frontend baseline: Next.js + Tailwind + shadcn/ui shell and CI | `Motion-Node-Web` | — | `feature/frontend-baseline` | `000` | Done |
 | 4. | User authentication, roles, and server-side authorization foundation | `Motion-Node-API` | — | `feature/user-auth-and-roles` | `001` | Done |
 | 5. | Authentication UI, session handling, and role-aware navigation shell | `Motion-Node-Web` | — | `feature/auth-and-nav-shell` | `001` | Done |
-| 6. | Device models, sensor capabilities, device registry, access grants, and per-device credentials | `Motion-Node-API` | — | `feature/device-registry-and-auth` | `002` | In Review (pending PR) |
+| 6. | Device models, sensor capabilities, device registry, access grants, and per-device credentials | `Motion-Node-API` | — | `feature/device-registry-and-auth` | `002` | Done |
 
 Next free top-level number: **7**

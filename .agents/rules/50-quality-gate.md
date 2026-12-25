@@ -5,7 +5,7 @@ description: Quality gate checks for MotionNode backend, frontend, simulator, an
 
 # Quality Gate Checklist
 
-Never declare a plan or issue complete while required checks fail. Never skip tests or weaken assertions.
+Never declare a plan or issue complete—and never ask the user to commit changes—while required CI checks fail or remain unrun after your last edit. Never skip tests or weaken assertions.
 
 ## Backend (`backend/` — `Motion-Node-API`)
 1. `ruff check .`
