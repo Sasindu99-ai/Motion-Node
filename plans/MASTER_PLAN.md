@@ -16,7 +16,7 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 | `001` | Custom user auth & role/staff-grant authorization | `Motion-Node-API`, `Motion-Node-Web` | Done | Issues 4–5 merged to `dev` |
 | `002` | Device registry, sensor capabilities & per-device credentials | `Motion-Node-API` | Done | Issue 6 merged to `dev` |
 | `003` | Recording sessions & idempotent telemetry batch ingestion | `Motion-Node-API` | Done | Issue 7 merged to `dev` |
-| `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Executed | Issue 8 (pending PR) |
+| `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Done | Issue 8 merged to `dev` |
 | `005` | Frontend MVP: device list/detail & live session monitoring | `Motion-Node-Web` | Backlog | Independent online/recording/sync states, REST polling |
 | `006` | Session browsing, export & controlled bulk archive/delete | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Role-enforced lifecycle management |
 | `007` | Production VPS setup & `prod` CD pipelines | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Backlog | Decide: build-on-VPS (UniLink style) vs GHCR images |
@@ -35,6 +35,6 @@ Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.
 | 5. | Authentication UI, session handling, and role-aware navigation shell | `Motion-Node-Web` | — | `feature/auth-and-nav-shell` | `001` | Done |
 | 6. | Device models, sensor capabilities, device registry, access grants, and per-device credentials | `Motion-Node-API` | — | `feature/device-registry-and-auth` | `002` | Done |
 | 7. | Recording sessions, idempotent telemetry batch ingestion, typed sample storage, and session query/archive APIs | `Motion-Node-API` | — | `feature/telemetry-ingestion` | `003` | Done |
-| 8. | Contract-compliant Python & Docker device simulator with seeded scenarios, offline buffer, retry/duplicate replay, and CI tests | `Motion-Node` | — | `feature/device-simulator` | `004` | In Review (pending PR) |
+| 8. | Contract-compliant Python & Docker device simulator with seeded scenarios, offline buffer, retry/duplicate replay, and CI tests | `Motion-Node` | — | `feature/device-simulator` | `004` | Done |
 
 Next free top-level number: **9**
