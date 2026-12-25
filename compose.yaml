@@ -17,5 +17,31 @@ services:
       timeout: 5s
       retries: 10
 
+  simulator:
+    build:
+      context: ./device-simulator
+    container_name: motionnode_simulator
+    profiles: ["simulator"]
+    restart: "no"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      SIM_API_BASE_URL: ${SIM_API_BASE_URL:-http://host.docker.internal:8000}
+      SIM_DEVICE_SERIAL: ${SIM_DEVICE_SERIAL:-MN-SIM-0001}
+      SIM_DEVICE_TOKEN: ${SIM_DEVICE_TOKEN:-}
+      SIM_SCENARIO: ${SIM_SCENARIO:-stationary}
+      SIM_SEED: ${SIM_SEED:-42}
+      SIM_IMU_RATE_HZ: ${SIM_IMU_RATE_HZ:-200}
+      SIM_GNSS_RATE_HZ: ${SIM_GNSS_RATE_HZ:-1}
+      SIM_ENV_RATE_HZ: ${SIM_ENV_RATE_HZ:-1}
+      SIM_BATCH_INTERVAL_S: ${SIM_BATCH_INTERVAL_S:-1.0}
+      SIM_HEARTBEAT_INTERVAL_S: ${SIM_HEARTBEAT_INTERVAL_S:-15.0}
+      SIM_FAULT_MODE: ${SIM_FAULT_MODE:-none}
+      SIM_ENABLED_SENSORS: ${SIM_ENABLED_SENSORS:-imu,gnss,pressure,temperature}
+      SIM_BUFFER_PATH: /var/lib/motionnode-sim/sim_queue.sqlite3
+    volumes:
+      - motionnode_sim_queue:/var/lib/motionnode-sim
+
 volumes:
   motionnode_pgdata:
+  motionnode_sim_queue:

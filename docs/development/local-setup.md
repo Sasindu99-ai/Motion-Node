@@ -59,7 +59,24 @@ npm run dev
 
 Open `http://localhost:3000` — the home page displays the live backend health badge.
 
-## 7. Run Quality Gates
+## 7. Run Device Simulator (`device-simulator/`)
+
+Register a simulated device in `Motion-Node-API` (Plan 002) and copy its one-time device token into `device-simulator/.env` (or root `.env` for Docker Compose). Never commit real tokens.
+
+```bash
+cd device-simulator
+uv sync --locked
+cp .env.example .env
+uv run motionnode-sim --scenario slow_rotation --seed 42 --max-batches 10
+```
+
+Or run via the optional Docker Compose profile from the workspace root:
+
+```bash
+docker compose --profile simulator up --build
+```
+
+## 8. Run Quality Gates
 
 From workspace root (if `make` is installed):
 
@@ -68,5 +85,6 @@ make verify
 ```
 
 Or run per repository:
+- **Simulator (`device-simulator/`):** `uv run ruff format --check . && uv run ruff check . && uv run mypy . && uv run pytest -v`
 - **Backend (`backend/`):** `uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run python manage.py makemigrations --check --dry-run && uv run pytest`
 - **Frontend (`frontend/`):** `npm run lint && npm run format:check && npm run typecheck && npm test && npm run build`
