@@ -18,7 +18,7 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 | `003` | Recording sessions & idempotent telemetry batch ingestion | `Motion-Node-API` | Done | Issue 7 merged to `dev` |
 | `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Done | Issue 8 merged to `dev` |
 | `005` | Frontend MVP: device list/detail & live session monitoring | `Motion-Node-Web` | Done | Issue 9 merged to `dev` |
-| `006` | Session browsing, export & controlled bulk archive/delete | `Motion-Node-API`, `Motion-Node-Web` | Backlog | Role-enforced lifecycle management |
+| `006` | Session browsing, export & controlled bulk archive/delete | `Motion-Node-API`, `Motion-Node-Web` | Executed | Issues 10–11 ([plan](executed/006-session-browsing-export-and-lifecycle.md), [summary](summary/006-session-browsing-export-and-lifecycle.md)) |
 | `007` | Production VPS setup & `prod` CD pipelines | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Backlog | Decide: build-on-VPS (UniLink style) vs GHCR images |
 | `008+` | ESP32-C3 firmware (SoftAP provisioning, drivers, buffer, HTTPS upload) | `Motion-Node` | Backlog | After simulator + API pipeline is verified |
 
@@ -37,5 +37,7 @@ Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.
 | 7. | Recording sessions, idempotent telemetry batch ingestion, typed sample storage, and session query/archive APIs | `Motion-Node-API` | — | `feature/telemetry-ingestion` | `003` | Done |
 | 8. | Contract-compliant Python & Docker device simulator with seeded scenarios, offline buffer, retry/duplicate replay, and CI tests | `Motion-Node` | — | `feature/device-simulator` | `004` | Done |
 | 9. | Device list, device detail, admin device registration/access grants, and live session monitoring dashboard | `Motion-Node-Web` | — | `feature/devices-and-live-dashboard` | `005` | Done |
+| 10. | Cross-device session listing, streaming CSV/JSON export, and role-enforced bulk session archive/delete API | `Motion-Node-API` | — | `feature/session-export-and-lifecycle` | `006` | In Review (pending PR) |
+| 11. | Historical session browser, time-range explorer, CSV/JSON export, and bulk archive/delete UI | `Motion-Node-Web` | — | `feature/session-browser-and-export` | `006` | In Review (pending PR) |
 
-Next free top-level number: **10**
+Next free top-level number: **12**

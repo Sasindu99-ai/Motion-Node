@@ -107,6 +107,7 @@ Priorities: **P1** = required for the first integrated prototype; **P2** = impor
 | FR-30 | The system shall allow a superadmin to issue, rotate and revoke per-device credentials (returning the raw secret only once at issuance) and manage user or group staff device-access grants, recording an audit log entry for each action. | P1 | Credential rotation/revocation, grant expiry and audit-log tests. |
 | FR-31 | When an authenticated device submits a telemetry batch that fails schema-version or payload validation, the API shall reject it with structured validation errors and record a bounded quarantine diagnostic entry (excluding forbidden secret fields). | P1 | Malformed-batch and unknown-schema quarantine tests. |
 | FR-32 | The device simulator shall support deterministic seeded scenarios, persistent local batch queuing across simulated network outages, duplicate-delivery replay, and malformed/fault injection without logging raw device tokens. | P1 | Simulator unit, determinism, and fault-replay tests. |
+| FR-33 | The system shall stream unit-preserving CSV and JSON session exports, support atomic role-verified bulk session archive and restore, and restrict permanent session deletion to already-archived sessions under superadmin audit control. | P1 | Streaming export, bulk-archive rollback, and two-step purge tests. |
 
 ## 4. External interface requirements
 
