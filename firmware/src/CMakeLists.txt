@@ -1,0 +1,17 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "services/gnss/nmea_parser.c"
+        "services/gnss/gnss_service.c"
+    INCLUDE_DIRS
+        "."
+        "config"
+        "models"
+        "services/gnss"
+        "controllers"
+    REQUIRES
+        driver
+        esp_timer
+        freertos
+        log
+)

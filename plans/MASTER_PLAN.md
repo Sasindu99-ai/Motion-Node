@@ -19,8 +19,9 @@ Broaden each slice into a numbered plan (`plans/NNN-<slug>.md`) before implement
 | `004` | Docker device simulator (contract-compliant) | `Motion-Node` | Done | Issue 8 merged to `dev` |
 | `005` | Frontend MVP: device list/detail & live session monitoring | `Motion-Node-Web` | Done | Issue 9 merged to `dev` |
 | `006` | Session browsing, export & controlled bulk archive/delete | `Motion-Node-API`, `Motion-Node-Web` | Executed | Issues 10–11 ([plan](executed/006-session-browsing-export-and-lifecycle.md), [summary](summary/006-session-browsing-export-and-lifecycle.md)) |
-| `007` | Production VPS setup & `prod` CD pipelines | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Backlog | Decide: build-on-VPS (UniLink style) vs GHCR images |
-| `008+` | ESP32-C3 firmware (SoftAP provisioning, drivers, buffer, HTTPS upload) | `Motion-Node` | Backlog | After simulator + API pipeline is verified |
+| `007` | Hardware verification structure, ESP32-C6 GNSS firmware service baseline & Kotlin GPS reference logger | `Motion-Node` | Executed | Issues 12, 12.1–12.3 ([plan](executed/007-gnss-service-and-unit-tests.md), [summary](summary/007-gnss-service-and-unit-tests.md)) |
+| `008` | Production VPS setup & `prod` CD pipelines | `Motion-Node`, `Motion-Node-API`, `Motion-Node-Web` | Backlog | Decide: build-on-VPS (UniLink style) vs GHCR images |
+| `009+` | ESP32-C6 firmware: `sd`/`imu`/`env`/`power` services, SoftAP provisioning, buffer, HTTPS upload | `Motion-Node` | Backlog | Follows GNSS service baseline (Plan 007) |
 
 ## Issue Registry
 
@@ -39,5 +40,9 @@ Top-level numbers are global across all three repos. Sub-issues (`N.M.`, `N.M.K.
 | 9. | Device list, device detail, admin device registration/access grants, and live session monitoring dashboard | `Motion-Node-Web` | — | `feature/devices-and-live-dashboard` | `005` | Done |
 | 10. | Cross-device session listing, streaming CSV/JSON export, and role-enforced bulk session archive/delete API | `Motion-Node-API` | — | `feature/session-export-and-lifecycle` | `006` | In Review (pending PR) |
 | 11. | Historical session browser, time-range explorer, CSV/JSON export, and bulk archive/delete UI | `Motion-Node-Web` | — | `feature/session-browser-and-export` | `006` | In Review (pending PR) |
+| 12. | Hardware verification structure, ESP32-C6 GNSS firmware service baseline, and Kotlin GPS reference logger | `Motion-Node` | — | `feature/gnss-service-and-unit-tests` | `007` | In Review (pending PR) |
+| 12.1. | Hardware verification structure (unit + system), GNSS test plan, laptop serial capture & comparison scripts | `Motion-Node` | `12.` | `feature/gnss-service-and-unit-tests` | `007` | In Review (pending PR) |
+| 12.2. | ESP32-C6 firmware service architecture (`src/services/gnss`) and GNSS unit-test runner | `Motion-Node` | `12.` | `feature/gnss-service-and-unit-tests` | `007` | In Review (pending PR) |
+| 12.3. | Kotlin Android (10+) GPS reference batch logger app with mobile storage export | `Motion-Node` | `12.` | `feature/gnss-service-and-unit-tests` | `007` | In Review (pending PR) |
 
-Next free top-level number: **12**
+Next free top-level number: **13**

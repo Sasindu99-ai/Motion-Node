@@ -39,6 +39,18 @@ sdkconfig
 sdkconfig.old
 managed_components/
 
+# Android companion tool build artifacts & signing keys
+tools/gnss-ref-logger/.gradle/
+tools/gnss-ref-logger/local.properties
+tools/gnss-ref-logger/**/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Hardware test private GPS logs (may contain home/personal coordinates)
+hardware-tests/**/data/private/
+
 # OS & Editor
 .DS_Store
 Thumbs.db
