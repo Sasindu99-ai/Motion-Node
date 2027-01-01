@@ -168,6 +168,7 @@ Samples shall include a monotonically increasing sequence value and a monotonic 
 | NFR-20 | Human authentication endpoints shall enforce configurable rate limiting and generic credential-failure responses to mitigate brute-force and account-enumeration attacks. | P1 |
 | NFR-21 | Per-device credentials shall be stored only as cryptographic hashes (never in plaintext), and device API endpoints shall reject human session cookies and cross-device serial mismatches. | P1 |
 | NFR-22 | Telemetry batch ingestion shall enforce configurable payload-size and sample-count limits, validate finite numeric values, and use bulk database inserts within an atomic transaction. | P1 |
+| NFR-23 | Production backend and frontend services shall run as non-root hardened Docker containers behind host Nginx with Cloudflare Full (Strict) TLS, connect to private host PostgreSQL without exposing port 5432 publicly, and deploy from `prod` branches only after quality-gate passage with automated healthcheck verification and image rollback on failure. | P1 |
 
 ## 7. Security requirements
 
@@ -219,7 +220,7 @@ Every test record shall include test ID, setup, device/firmware/API version, pro
 | TBD-10 | Report/export outputs | CSV is a sensible initial export; PDF/report formats and analysis methods TBD. |
 | TBD-11 | Power runtime and protection | Must be measured after all hardware and radio behavior are integrated. |
 | TBD-12 | IP65 and accuracy targets | Preliminary only; confirm target and verification method with supervisor. |
-| TBD-13 | VPS resources, domain and backups | Confirm deployment host, TLS/domain, disk capacity and off-server backup location. |
+| TBD-13 | VPS resources, domain and backups | Build-on-VPS over SSH (UniLink pattern), host PostgreSQL bound to localhost/Docker bridge, and host Nginx with Cloudflare Full (Strict) SSL confirmed (Plan 008); final production domain, VPS sizing, and off-server backup destination remain operator-configured in VPS secrets. |
 
 ## 10. Prototype acceptance criteria
 

@@ -24,18 +24,19 @@ This guide adapts the proven deployment pattern from prior projects (`UniLink` a
 
 ## 3. CD Workflows (`.github/workflows/cd.yml` on `prod`)
 
+- **Confirmed strategy (Plan `008`, UniLink/BIOM pattern):** Build-on-VPS over SSH via `docker-compose.prod.yml`.
 - Trigger on `push` to `prod` (via PR merge from `main`) + `workflow_dispatch`.
-- Run the full Quality Gate job first (`needs: quality-gate`).
-- Deploy via SSH using GitHub Secrets (`SSH_PRIVATE_KEY`, `SSH_HOST`, `SSH_USER`, `SSH_PORT`):
-  - `git fetch origin prod && git checkout prod && git pull origin prod`
+- Run the full Quality Gate job first (`needs: quality-gate`, including Docker build verification).
+- Deploy via SSH using GitHub `production` environment secrets (`SSH_PRIVATE_KEY`, `SSH_HOST`, `SSH_USER`, `SSH_PORT`, `DEPLOY_PATH`):
+  - `git fetch origin prod && git checkout prod && git pull --ff-only origin prod`
   - Tag current image as `:rollback-backup` before rebuilding.
-  - `docker compose build --no-cache` and `docker compose up -d --force-recreate`.
+  - `docker compose -f docker-compose.prod.yml build --no-cache` and `up -d --force-recreate`.
   - Backend: run `python manage.py migrate --noinput` as a controlled release step.
-  - Poll local health endpoint (e.g., `http://127.0.0.1:8000/api/v1/health` or `http://127.0.0.1:3000/`) before marking deploy green.
+  - Poll local health endpoint (`http://127.0.0.1:8000/api/v1/health/` or `http://127.0.0.1:3000/api/health`) before marking deploy green; automatically retag/recreate from `:rollback-backup` on failure.
 
 ## 4. VPS Architecture & Security Rules
 
-- **Reverse Proxy:** Nginx on host with SSL termination (Let's Encrypt / Cloudflare Origin cert), proxying `api.yourdomain.com` -> `127.0.0.1:<backend_port>` and `yourdomain.com` -> `127.0.0.1:<frontend_port>`.
-- **Database:** PostgreSQL is **never** exposed to the public Internet (no public `5432` port). Either run in a private Docker network with a persistent named volume or bind host PostgreSQL only to `localhost` and the Docker bridge (`172.17.0.1`).
-- **Backups:** Scheduled `pg_dump` backups stored off-server.
-- **Environment:** Server-local `.env` files with `DEBUG=False`, generated `SECRET_KEY`, strict `ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `SECURE_SSL_REDIRECT=True`, and secure cookies.
+- **Reverse Proxy & TLS:** Host Nginx with **Cloudflare Full (Strict) SSL** using a Cloudflare Origin Certificate (`/etc/ssl/cloudflare/...`), proxying `api.yourdomain.com` -> `127.0.0.1:8000` (with `proxy_buffering off` on session export routes) and `yourdomain.com` -> `127.0.0.1:3000`.
+- **Database:** Host-installed PostgreSQL bound strictly to `localhost` and the Docker bridge (`172.17.0.1`) — **never** exposed to the public Internet (no public `5432` port). Containers connect via `host.docker.internal:5432` (`extra_hosts: host-gateway`).
+- **Backups:** Scheduled compressed `pg_dump` backups with SHA-256 verification and off-server sync hook (`infra/scripts/backup_postgres.sh` and `infra/scripts/restore_postgres.sh`).
+- **Environment & Runbook:** Templates and full VPS bootstrap instructions live in `infra/` (dummy placeholders only in Git). Server-local `.env` files enforce `DEBUG=False`, generated `SECRET_KEY`, strict `ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, `COOKIE_DOMAIN`, `SECURE_SSL_REDIRECT=True`, and secure cookies.

@@ -22,6 +22,9 @@ jobs:
           docker compose --profile simulator config -q
           rm -f .env
 
+      - name: Validate infra shell scripts
+        run: bash -n infra/scripts/*.sh
+
       - name: Check for accidentally tracked secrets or env files
         run: |
           BAD_FILES=$(git ls-files | grep -E '(^\.env$|\.env\.[^e]|.*\.pem$|.*\.key$|.*\.crt$|.*\.jks$|.*\.keystore$|.*\.apk$|.*\.aab$)' || true)
