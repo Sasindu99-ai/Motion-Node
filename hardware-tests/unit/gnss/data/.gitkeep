@@ -1,0 +1,2 @@
+# Placeholder to keep hardware-tests/unit/gnss/data/ tracked in Git.
+# Place raw private GPS captures in data/private/ (gitignored).

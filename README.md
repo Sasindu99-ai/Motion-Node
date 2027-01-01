@@ -23,7 +23,7 @@ The documents deliberately distinguish **confirmed decisions**, **proposed desig
   - `Motion-Node` (root): orchestration, documentation, plans, `device-simulator/`, `firmware/`, and `infra/`.
   - `Motion-Node-API` (`backend/`): Django + Django REST Framework + PostgreSQL.
   - `Motion-Node-Web` (`frontend/`): Next.js App Router + TypeScript + Tailwind CSS + shadcn/ui (no Vite inside Next.js).
-- Device development: Docker-based software simulator sending the same versioned telemetry protocol as the ESP32 firmware. Use ESP-IDF and optional QEMU tests for firmware-specific logic; QEMU does not emulate the full sensor stack.
+- Device development: Docker-based software simulator sending the same versioned telemetry protocol as the ESP32-C6 SuperMini firmware. Use ESP-IDF and optional QEMU tests for firmware-specific logic; QEMU does not emulate the full sensor stack.
 - Device-to-server transport: HTTPS JSON batches with per-device credentials, sequence numbers, idempotent batch IDs and acknowledgements.
 - Device provisioning: ESP32 SoftAP setup flow; Wi-Fi credentials remain on the device in protected NVS storage and are never sent to Django.
 - Data organization: each recording is a `RecordingSession`; telemetry batches and typed sample records belong to that session.
@@ -46,7 +46,10 @@ Motion-Node/                  # Main orchestration repo (dev -> main)
 ├── plans/                   # Numbered plans (000-...), executed/, summary/
 ├── backend/                 # Independent repo: Motion-Node-API (dev -> main -> prod)
 ├── frontend/                # Independent repo: Motion-Node-Web (dev -> main -> prod)
-├── firmware/                # ESP-IDF ESP32-C3 firmware
+├── firmware/                # ESP-IDF ESP32-C6 SuperMini firmware (src/ + test_apps/ + tests/host/)
+├── hardware-tests/          # Physical verification plans, scripts, reports (unit/ + system/)
+├── tools/
+│   └── gnss-ref-logger/     # Kotlin Android 10+ pure-GNSS reference batch logger app
 ├── device-simulator/        # Python simulator; same protocol as firmware
 ├── infra/                   # Docker Compose, reverse proxy, deploy scripts
 ├── .github/workflows/       # Workspace CI checks

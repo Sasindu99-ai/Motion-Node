@@ -19,7 +19,7 @@ This SRS defines the preliminary functional, interface, data, security, performa
 ### 1.2 Scope
 MotionNode is intended to be a compact, modular wireless instrumentation platform for collecting, recording and monitoring engineering-system measurements. Target application areas include rotating machinery, structures and mechanical testing. The planned device integrates motion/orientation sensing, GNSS positioning, barometric pressure and temperature sensing. It supports external power and battery operation, wireless communication, a supporting API/database and a browser-based software interface.
 
-The current prototype uses an ESP32-C3 development board and off-the-shelf sensor modules. Hardware, firmware and software will be developed progressively; a custom PCB and final enclosure follow only after the integrated prototype is validated.
+The current prototype uses an ESP32-C6 SuperMini development board (updated from initial ESP32-C3 draft; see [ADR-0001](architecture/adr/0001-esp32-c6-supermini-and-service-firmware-layout.md)) and off-the-shelf sensor modules. Hardware, firmware and software will be developed progressively; a custom PCB and final enclosure follow only after the integrated prototype is validated.
 
 ### 1.3 Definitions
 - **Device:** physical MotionNode instrumentation unit.
@@ -35,7 +35,7 @@ The current prototype uses an ESP32-C3 development board and off-the-shelf senso
 
 ### 2.1 Product perspective
 The product consists of five cooperating parts:
-1. Sensor and power hardware controlled by an ESP32-C3.
+1. Sensor and power hardware controlled by an ESP32-C6 SuperMini.
 2. Embedded firmware for sampling, timestamps, recording state, local buffering, Wi-Fi provisioning and upload.
 3. Django REST API for users, devices, sessions, telemetry ingestion and authorization.
 4. PostgreSQL database for accounts, device registry, recording metadata and sensor data.
@@ -52,7 +52,7 @@ A Docker-based device simulator will implement the same telemetry contract as th
 | Device (machine identity) | Authenticate independently from a human user; send heartbeat, session events and telemetry batches. |
 
 ### 2.3 Operating environment
-- Device: ESP32-C3 development board for the initial prototype; exact sensor breakout variants must be confirmed.
+- Device: ESP32-C6 SuperMini development board for the initial prototype; exact sensor breakout variants must be confirmed (u-blox NEO-6M GNSS module confirmed).
 - Firmware: ESP-IDF (proposed).
 - Connectivity: Wi-Fi; local SoftAP provisioning during first-time setup or recovery.
 - Backend: Django + Django REST Framework.
@@ -67,7 +67,7 @@ A Docker-based device simulator will implement the same telemetry contract as th
 - Human-user credentials and device credentials are separate.
 - Wi-Fi passwords remain local to the physical device and are not transmitted to the backend.
 - Network interruptions must not silently destroy a recording. Local non-volatile buffering is required; the exact storage medium is TBD.
-- The current ESP32-C3 has limited resources. Sampling must be decoupled from HTTP networking and uploads must be batched.
+- The current ESP32-C6 SuperMini has limited resources. Sampling must be decoupled from HTTP networking and uploads must be batched.
 
 ## 3. Functional requirements
 
@@ -108,11 +108,12 @@ Priorities: **P1** = required for the first integrated prototype; **P2** = impor
 | FR-31 | When an authenticated device submits a telemetry batch that fails schema-version or payload validation, the API shall reject it with structured validation errors and record a bounded quarantine diagnostic entry (excluding forbidden secret fields). | P1 | Malformed-batch and unknown-schema quarantine tests. |
 | FR-32 | The device simulator shall support deterministic seeded scenarios, persistent local batch queuing across simulated network outages, duplicate-delivery replay, and malformed/fault injection without logging raw device tokens. | P1 | Simulator unit, determinism, and fault-replay tests. |
 | FR-33 | The system shall stream unit-preserving CSV and JSON session exports, support atomic role-verified bulk session archive and restore, and restrict permanent session deletion to already-archived sessions under superadmin audit control. | P1 | Streaming export, bulk-archive rollback, and two-step purge tests. |
+| FR-34 | Hardware component unit-test runners shall exercise reusable production firmware services directly, support laptop serial batch capture and paired pure-GNSS reference logging (recording coordinates, fix status, TTFF, HDOP/accuracy, and C/N0 signal quality), and produce traceable verification evidence under `hardware-tests/`. | P1 | Host parser unit tests, Android reference logger unit tests, Python comparison tests, and hardware-in-the-loop field test records. |
 
 ## 4. External interface requirements
 
 ### 4.1 Hardware interface
-The ESP32-C3 shall communicate with the selected sensors over the interfaces supported by the exact breakout variants (expected I2C/SPI/UART, subject to confirmation). The final pin allocation shall be checked against the actual ESP32-C3 Super Mini revision and all peripheral requirements.
+The ESP32-C6 SuperMini shall communicate with the selected sensors over the interfaces supported by the exact breakout variants (expected I2C/SPI/UART, subject to confirmation). The final pin allocation shall be checked against the actual ESP32-C6 SuperMini revision and all peripheral requirements (see [ADR-0001](architecture/adr/0001-esp32-c6-supermini-and-service-firmware-layout.md)).
 
 The hardware is expected to provide motion/orientation, GNSS position, barometric pressure and temperature. A humidity value may be available if the selected environmental sensor supports it; it is not a mandatory confirmed capability in this draft.
 
@@ -187,7 +188,7 @@ Samples shall include a monotonically increasing sequence value and a monotonic 
 - CI checks for lint, type checking, unit tests, Docker build and production build.
 
 ### 8.2 Firmware verification
-- Build and static checks for ESP32-C3 firmware.
+- Build and static checks for ESP32-C6 SuperMini firmware.
 - Unit tests for state machine, payload serialization, time/sequence and retry queue using mocks.
 - QEMU may be used for CPU/peripheral-level firmware checks supported by the emulator; it does not replace tests with physical I2C/SPI/UART sensors, radio or battery circuits.
 
@@ -206,7 +207,7 @@ Every test record shall include test ID, setup, device/firmware/API version, pro
 
 | ID | Item requiring confirmation | Current position |
 |---|---|---|
-| TBD-01 | Exact sensor module models / breakout variants | BNO085 ordered; exact breakout variant and GNSS/environmental modules to be confirmed. |
+| TBD-01 | Exact sensor module models / breakout variants | ESP32-C6 SuperMini MCU and u-blox NEO-6M GNSS module confirmed; BNO085 ordered (breakout variant TBD) and environmental module to be confirmed. |
 | TBD-02 | Sampling rate per sensor | 200 Hz is a preliminary IMU target; GNSS and environmental rates are expected to differ. |
 | TBD-03 | Local offline storage | Required for loss-resistant operation; microSD is a candidate, not yet finalized. |
 | TBD-04 | Battery and power path | 1S battery architecture previously considered; battery, runtime, charger and regulator not finalized. |

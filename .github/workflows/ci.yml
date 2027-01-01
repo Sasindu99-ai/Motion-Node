@@ -24,7 +24,7 @@ jobs:
 
       - name: Check for accidentally tracked secrets or env files
         run: |
-          BAD_FILES=$(git ls-files | grep -E '(^\.env$|\.env\.[^e]|.*\.pem$|.*\.key$|.*\.crt$)' || true)
+          BAD_FILES=$(git ls-files | grep -E '(^\.env$|\.env\.[^e]|.*\.pem$|.*\.key$|.*\.crt$|.*\.jks$|.*\.keystore$|.*\.apk$|.*\.aab$)' || true)
           if [ -n "$BAD_FILES" ]; then
             echo "ERROR: Forbidden secret/env files tracked in git:" >&2
             echo "$BAD_FILES" >&2
@@ -63,3 +63,75 @@ jobs:
 
       - name: Run unit & contract tests (Pytest)
         run: uv run pytest -v
+
+  hardware-tests-checks:
+    name: Hardware Test Tooling Quality Gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hardware-tests
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: hardware-tests/uv.lock
+
+      - name: Install hardware-tests dependencies
+        run: uv sync --locked
+
+      - name: Format check (Ruff)
+        run: uv run ruff format --check .
+
+      - name: Lint (Ruff)
+        run: uv run ruff check .
+
+      - name: Typecheck (Mypy)
+        run: uv run mypy .
+
+      - name: Run GNSS tool unit tests (Pytest)
+        run: uv run pytest -v
+
+  firmware-host-tests:
+    name: Firmware Pure-C Host Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure and build host unit tests
+        run: cmake -S firmware/tests/host -B build-host-tests -DCMAKE_BUILD_TYPE=Debug && cmake --build build-host-tests
+
+      - name: Run host unit tests (CTest)
+        run: ctest --test-dir build-host-tests --output-on-failure
+
+  android-logger-checks:
+    name: Android GNSS Reference Logger Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Run unit tests and build debug APK
+        working-directory: tools/gnss-ref-logger
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleDebug
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: motionnode-gnss-logger-debug-apk
+          path: tools/gnss-ref-logger/app/build/outputs/apk/debug/app-debug.apk

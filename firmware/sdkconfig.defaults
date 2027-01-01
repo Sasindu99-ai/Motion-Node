@@ -1,0 +1,6 @@
+CONFIG_IDF_TARGET="esp32c6"
+
+# Route stdout / ESP_LOG over native USB-C Serial/JTAG (GPIO12/13) so UART1
+# (GPIO16/17) remains dedicated to the NEO-6M GNSS module.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
