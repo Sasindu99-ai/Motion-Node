@@ -1,0 +1,10 @@
+# Reference pg_hba.conf entries for MotionNode host PostgreSQL.
+# Merge these scoped entries into /etc/postgresql/<version>/main/pg_hba.conf
+# and avoid broad 0.0.0.0/0 rules.
+
+# Local host loopback (maintenance scripts & backups)
+host    motionnode    motionnode    127.0.0.1/32      scram-sha-256
+host    motionnode    motionnode    ::1/128           scram-sha-256
+
+# Docker bridge subnet (MotionNode-API container via host.docker.internal)
+host    motionnode    motionnode    172.17.0.0/16     scram-sha-256

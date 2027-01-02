@@ -54,9 +54,10 @@
 | `hardware-tests`: `uv run pytest -v` | **PASS** | `6 passed` |
 | Workspace: `docker compose config -q` + `--profile simulator` | **PASS** | `COMPOSE_EXIT=0` |
 | Workspace: tracked-secret hygiene scan | **PASS** | Zero `.env`, `*.pem`, `*.key`, `*.crt`, `*.jks`, `*.keystore`, `*.apk`, `*.aab` tracked |
-| `firmware`: host C unit tests (`cmake` + `ctest`) | **NOT RUN LOCALLY** | Host `gcc` is not installed on this workstation; wired into CI job `firmware-host-tests` |
-| `firmware`: ESP-IDF build (`idf.py build`) | **NOT RUN LOCALLY** | ESP-IDF v5.x (`idf.py`) is not installed on this workstation |
-| `tools/gnss-ref-logger`: `.\gradlew.bat testDebugUnitTest assembleDebug` | **NOT COMPLETED LOCALLY** | `platforms/android-37.0` (`2.0.0`) installed from cache, but `build-tools/37.0.0` download dropped with transient `java.io.IOException` at 15% and Gradle `9.1.0` wrapper download stalled on the slow link (~100 KB/s); killed after 5 min. Wired into CI job `android-logger-checks` (builds & uploads `motionnode-gnss-logger-debug-apk` artifact on PR). |
+| `firmware`: host C unit tests (`cmake` + `ctest`, MSVC 14.44 `/W4 /WX`) | **PASS** | `1/1 Test #1: test_nmea_parser ... Passed 0.05 sec` (`100% tests passed`) |
+| `firmware/test_apps/gnss_unit_test`: `idf.py set-target esp32c6 && idf.py build` | **PASS** | Built cleanly with ESP-IDF `v5.5.7` (`C:\esp\esp-idf`), `gnss_unit_test.bin` (`197,232` bytes) |
+| `firmware`: `idf.py set-target esp32c6 && idf.py build` | **PASS** | Built cleanly with ESP-IDF `v5.5.7`, `motionnode_firmware.bin` (`195,856` bytes, 81% free) |
+| `tools/gnss-ref-logger`: `.\gradlew.bat testDebugUnitTest assembleDebug` | **BLOCKED (network)** | `platforms/android-37.0` (`2.0.0`) is installed, but `dl.google.com` and `services.gradle.org` timed out / reset connections (`curl` exit 28/35, 0 bytes), blocking `build-tools/37.0.0`, `platform-tools` (`adb`), and local `gradle-9.1.0`. Wired into CI job `android-logger-checks` (builds & uploads `motionnode-gnss-logger-debug-apk` artifact on PR). |
 
 ## Follow-Ups / Next Steps
 1. Push `feature/gnss-service-and-unit-tests`, open PR -> `dev`, and verify all 5 GitHub Actions CI jobs pass (`workspace-checks`, `simulator-checks`, `hardware-tests-checks`, `firmware-host-tests`, `android-logger-checks`).
