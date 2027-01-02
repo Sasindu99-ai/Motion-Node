@@ -27,7 +27,9 @@ jobs:
 
       - name: Check for accidentally tracked secrets or env files
         run: |
-          BAD_FILES=$(git ls-files | grep -E '(^\.env$|\.env\.[^e]|.*\.pem$|.*\.key$|.*\.crt$|.*\.jks$|.*\.keystore$|.*\.apk$|.*\.aab$)' || true)
+          BAD_ENV=$(git ls-files | grep -E '(^|/)\.env($|\.)|\.env(\.|$)' | grep -vE '\.example$' || true)
+          BAD_SECRETS=$(git ls-files | grep -E '(\.pem$|\.key$|\.crt$|\.jks$|\.keystore$|\.apk$|\.aab$)' || true)
+          BAD_FILES=$(printf '%s\n%s\n' "$BAD_ENV" "$BAD_SECRETS" | sed '/^$/d')
           if [ -n "$BAD_FILES" ]; then
             echo "ERROR: Forbidden secret/env files tracked in git:" >&2
             echo "$BAD_FILES" >&2
